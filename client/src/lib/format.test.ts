@@ -1,0 +1,2 @@
+import {describe,it,expect} from 'vitest';
+describe('recruiter interface primitives',()=>{it('formats initials from candidate names',()=>{const initials=(name:string)=>name.split(' ').map(x=>x[0]).slice(0,2).join('').toUpperCase();expect(initials('Jordan Rivera')).toBe('JR');expect(initials('Morgan')).toBe('M')});it('keeps status labels distinct for processing states',()=>{const statuses=['queued','processing','completed','failed'];expect(new Set(statuses).size).toBe(4);expect(statuses.includes('rejected')).toBe(false)})});

@@ -1,0 +1,29 @@
+{
+  "name": "hirelens-ai",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c blue,green \"npm run dev -w server\" \"npm run dev -w client\"",
+    "dev:ai": "bash scripts/dev-ai.sh",
+    "build": "npm run build -w server && npm run build -w client",
+    "typecheck": "npm run typecheck -w server && npm run typecheck -w client",
+    "test": "npm run test -w server && npm run test -w client",
+    "worker": "npm run worker -w server",
+    "check:mongodb": "tsx scripts/check-mongodb.ts",
+    "check:redis": "tsx scripts/check-redis.ts",
+    "test:ai-integration": "tsx scripts/e2e-ai-pipeline.ts",
+    "dev:mongodb-fallback": "tsx scripts/dev-mongodb-fallback.ts",
+    "check:mongodb:dev": "tsx scripts/check-mongodb-dev.ts",
+    "dev:local": "MONGODB_DEV_FALLBACK=true concurrently -k -n api,web -c blue,green \"npm run dev -w server\" \"npm run dev -w client\"",
+    "worker:local": "MONGODB_DEV_FALLBACK=true npm run worker -w server",
+    "test:mongodb:dev": "tsx scripts/e2e-local-mongo.ts",
+    "test:resume-worker:dev": "tsx scripts/e2e-resume-worker.ts"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

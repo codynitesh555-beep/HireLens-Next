@@ -1,0 +1,4 @@
+import {Request,Response,NextFunction} from 'express';import jwt from 'jsonwebtoken';import {env} from '../config/env';
+declare global {namespace Express {interface Request {user?:{id:string;organizationId:string;role:string}}}}
+export function auth(req:Request,res:Response,next:NextFunction){const token=req.cookies?.accessToken||req.headers.authorization?.replace(/^Bearer\s+/,'');if(!token)return res.status(401).json({error:'Sign in to continue'});try{req.user=jwt.verify(token,env.JWT_ACCESS_SECRET) as Express.Request['user'];next()}catch{return res.status(401).json({error:'Session expired. Please sign in again.'})}}
+export function roles(...allowed:string[]){return (req:Request,res:Response,next:NextFunction)=>req.user&&allowed.includes(req.user.role)?next():res.status(403).json({error:'You do not have permission to perform this action'})}
